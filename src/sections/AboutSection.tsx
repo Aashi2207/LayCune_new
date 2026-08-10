@@ -1,7 +1,7 @@
 import FadeIn from '../components/FadeIn';
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
-import { APPROACH_STATS } from '../data/site';
+import { APPROACH_POINTS } from '../data/site';
 
 const DECOR = [
   {
@@ -57,27 +57,30 @@ export default function AboutSection() {
         <FadeIn as="h2" delay={0} y={40}>
           <span
             className="hero-heading block text-center font-black uppercase leading-none tracking-tight"
-            style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+            style={{ fontSize: 'clamp(2.6rem, 9.5vw, 132px)' }}
           >
             How we work
           </span>
         </FadeIn>
 
         <AnimatedText
-          text="We are a small senior team that has spent years putting machine learning into places where it has to hold up — support queues, back offices, operations desks. We start with one painful workflow, prove it in weeks, and only then widen the scope. No pilots that never ship."
-          className="max-w-[620px] text-center font-medium leading-relaxed text-mist"
-          style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
+          text="We work in layers. We start with the problem, not the technology — understanding how your business works, where things get stuck, and what is happening beneath the surface. Then we break the complexity down, make sense of it, and build step by step. Sometimes that becomes an AI system or an automated workflow. Sometimes it is simply a fast, well-designed website. Like the earliest systems of writing, we believe good technology starts by making complexity understandable — then turning that understanding into something useful."
+          className="max-w-[760px] text-center font-medium leading-relaxed text-mist"
+          style={{ fontSize: 'clamp(0.95rem, 1.6vw, 1.25rem)' }}
         />
       </div>
 
-      <div className="relative z-10 mt-16 grid w-full max-w-4xl grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
-        {APPROACH_STATS.map((stat, i) => (
-          <FadeIn key={stat.value} delay={0.1 * i} y={24} className="text-center">
-            <p className="font-bold text-goldLt" style={{ fontSize: 'clamp(1.4rem, 3vw, 2.2rem)' }}>
-              {stat.value}
+      <div className="relative z-10 mt-16 grid w-full max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
+        {APPROACH_POINTS.map((point, i) => (
+          <FadeIn key={point.title} delay={0.1 * i} y={24} className="text-center">
+            <p
+              className="font-semibold uppercase tracking-[0.14em] text-goldLt"
+              style={{ fontSize: 'clamp(1rem, 1.7vw, 1.3rem)' }}
+            >
+              {point.title}
             </p>
-            <p className="mx-auto mt-2 max-w-[220px] text-sm font-light leading-snug text-muted">
-              {stat.label}
+            <p className="mx-auto mt-3 max-w-[280px] text-sm font-light leading-relaxed text-muted sm:text-[0.95rem]">
+              {point.description}
             </p>
           </FadeIn>
         ))}

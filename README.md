@@ -61,7 +61,8 @@ public/
 
 ## Things to change before launch
 
-1. **`src/data/site.ts`** — real email, real booking link, real LinkedIn. `CONTACT` sits at the top.
+0. **`public/hero-character.png`** — this file does not exist yet. The hero expects a transparent PNG of the 3D character, roughly square, chest up. Until you add it the hero silently falls back to the brand emblem, so the page still works. Drop the file in and it appears with no code change.
+1. **`src/data/site.ts`** — real email, real booking link, real LinkedIn. `CONTACT` sits at the top. Hero headline and sub-line live here too, under `HERO`.
 2. **Case studies** — the three in `CASE_STUDIES` are illustrative placeholders. Replace the copy and drop real screenshots into `public/visuals/`. There is a disclaimer line at the bottom of the Work section; delete it once the studies are real.
 3. **"View case study" buttons** currently point at `#contact`. Give them real URLs, or remove them until the pages exist.
 4. **Fonts** — the site uses Poppins because it is the closest match to your logo's wordmark. If you have the actual logo typeface, swap the Google Fonts link in `index.html` and `fontFamily` in `tailwind.config.js`.

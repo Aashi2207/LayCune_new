@@ -10,7 +10,7 @@ export default function ServicesSection() {
       <FadeIn as="h2" delay={0} y={40}>
         <span
           className="heading-dark mb-16 block text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          style={{ fontSize: 'clamp(2.6rem, 9.5vw, 132px)' }}
         >
           Services
         </span>

@@ -22,7 +22,7 @@ export default function ContactSection() {
         <FadeIn as="h2" delay={0} y={40}>
           <span
             className="hero-heading block text-center font-black uppercase leading-none tracking-tight"
-            style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+            style={{ fontSize: 'clamp(2.6rem, 9.5vw, 132px)' }}
           >
             Let&apos;s talk
           </span>
@@ -39,7 +39,7 @@ export default function ContactSection() {
         </FadeIn>
 
         <FadeIn delay={0.3} y={20} className="flex flex-wrap items-center justify-center gap-4">
-          <ContactButton label="Book a call" href={CONTACT.calendar} />
+          <ContactButton label="Book a consultation" />
           <a
             href={`mailto:${CONTACT.email}`}
             className="inline-flex items-center gap-2 rounded-full border-2 border-navyLt px-6 py-3 text-sm font-medium tracking-wide text-mist transition-colors duration-300 hover:border-gold hover:text-goldLt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldLt sm:px-8 sm:py-3.5"
