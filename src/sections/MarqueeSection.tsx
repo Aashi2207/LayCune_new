@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { CAPABILITIES } from '../data/site';
 
-const TILES = CAPABILITIES.map((label, i) => ({
-  label,
-  src: `/visuals/tile-${String(i + 1).padStart(2, '0')}.svg`,
-}));
-
-const ROW_ONE = TILES.slice(0, 7);
-const ROW_TWO = TILES.slice(7);
+// Alternate the two rows so each carries a mix of AI and web capabilities
+// rather than one row of each.
+const ROW_ONE = CAPABILITIES.filter((_, i) => i % 2 === 0);
+const ROW_TWO = CAPABILITIES.filter((_, i) => i % 2 === 1);
 
 type Tile = { label: string; src: string };
 
