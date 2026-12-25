@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
@@ -20,10 +20,31 @@ function Card({ build, index, total, progress }: CardProps) {
   const range: [number, number] = [index / total, 1];
   const scale = useTransform(progress, range, [1, targetScale]);
 
+  const cardRef = useRef<HTMLElement>(null);
+  const [cardHeight, setCardHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+    const measure = () => setCardHeight(node.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // A card taller than the screen sticks by its bottom edge instead of its top,
+  // so it is always read to the end before the next card slides over it.
+  const stickyTop = `min(calc(var(--stack-top) + ${index * 26}px), calc(100svh - ${cardHeight + 24}px))`;
+
   return (
-    <div className="sticky top-24 flex h-[88vh] items-start justify-center md:top-28 md:h-[85vh]">
+    <div
+      className="sticky mb-7 flex items-start justify-center [--stack-top:96px] md:[--stack-top:112px]"
+      style={{ top: stickyTop }}
+    >
       <motion.article
-        style={{ scale, top: `${index * 26}px` }}
+        ref={cardRef}
+        style={{ scale }}
         className="relative w-full max-w-6xl rounded-[28px] border-2 border-navyLt bg-surface p-5 sm:rounded-[40px] sm:p-7 md:rounded-[52px] md:p-9"
       >
         {/* Number + heading */}

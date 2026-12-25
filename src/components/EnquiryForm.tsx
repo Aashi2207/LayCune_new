@@ -51,8 +51,9 @@ function buildRequest(enquiry: Enquiry): { url: string; body: Record<string, unk
   };
 }
 
+// 16px on phones: iOS Safari zooms the page when a smaller field is focused.
 const fieldClass =
-  'w-full rounded-xl border border-navyLt bg-navy/40 px-4 py-3 text-sm text-mist placeholder:text-muted/70 ' +
+  'w-full rounded-xl border border-navyLt bg-navy/40 px-4 py-3 text-base text-mist md:text-sm placeholder:text-muted/70 ' +
   'outline-none transition-colors duration-200 focus:border-gold focus:ring-2 focus:ring-gold/40';
 
 const labelClass = 'mb-1.5 block text-xs font-medium uppercase tracking-[0.16em] text-muted';
@@ -62,6 +63,8 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
   const [errorMessage, setErrorMessage] = useState('');
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  // Survives closing the dialog, so a stray click outside never loses typing.
+  const draftRef = useRef<Partial<Enquiry>>({});
 
   // Escape to close, Tab kept inside the dialog, background scroll frozen.
   useEffect(() => {
@@ -113,6 +116,13 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
     return () => window.clearTimeout(timer);
   }, [isOpen]);
 
+  function handleChange(event: React.FormEvent<HTMLFormElement>) {
+    const field = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+    field.setCustomValidity('');
+    if (field.name === 'botcheck') return;
+    draftRef.current = { ...draftRef.current, [field.name]: field.value };
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -121,16 +131,25 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
     // Honeypot — real people never fill this in.
     if (data.get('botcheck')) return;
 
+    // `required` accepts whitespace, so check the trimmed values too.
+    for (const name of ['name', 'message']) {
+      if (String(data.get(name) ?? '').trim()) continue;
+      const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+      field.setCustomValidity('Please fill in this field.');
+      field.reportValidity();
+      return;
+    }
+
     setStatus('sending');
     setErrorMessage('');
 
     try {
       const { url, body } = buildRequest({
-        name: String(data.get('name') ?? ''),
-        email: String(data.get('email') ?? ''),
-        company: String(data.get('company') || '—'),
+        name: String(data.get('name') ?? '').trim(),
+        email: String(data.get('email') ?? '').trim(),
+        company: String(data.get('company') ?? '').trim() || '—',
         service: String(data.get('service') ?? ''),
-        message: String(data.get('message') ?? ''),
+        message: String(data.get('message') ?? '').trim(),
       });
 
       const response = await fetch(url, {
@@ -149,6 +168,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
       if (response.ok && succeeded) {
         setStatus('sent');
         form.reset();
+        draftRef.current = {};
       } else {
         setStatus('error');
         setErrorMessage(result.message || 'Something went wrong at our end.');
@@ -233,7 +253,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                   </p>
                 )}
 
-                <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+                <form onSubmit={handleSubmit} onChange={handleChange} className="mt-6 flex flex-col gap-4">
                   <input
                     type="checkbox"
                     name="botcheck"
@@ -251,6 +271,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                       ref={firstFieldRef}
                       id="enq-name"
                       name="name"
+                      defaultValue={draftRef.current.name}
                       type="text"
                       required
                       autoComplete="name"
@@ -266,6 +287,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                     <input
                       id="enq-email"
                       name="email"
+                      defaultValue={draftRef.current.email}
                       type="email"
                       required
                       autoComplete="email"
@@ -281,6 +303,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                     <input
                       id="enq-company"
                       name="company"
+                      defaultValue={draftRef.current.company}
                       type="text"
                       autoComplete="organization"
                       placeholder="Your business"
@@ -295,7 +318,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                     <select
                       id="enq-service"
                       name="service"
-                      defaultValue={presetService ?? SERVICE_OPTIONS[0]}
+                      defaultValue={presetService ?? draftRef.current.service ?? SERVICE_OPTIONS[0]}
                       className={fieldClass}
                     >
                       {SERVICE_OPTIONS.map((option) => (
@@ -313,6 +336,7 @@ export default function EnquiryForm({ isOpen, onClose, presetService }: EnquiryF
                     <textarea
                       id="enq-message"
                       name="message"
+                      defaultValue={draftRef.current.message}
                       required
                       rows={4}
                       placeholder="A couple of lines is plenty."

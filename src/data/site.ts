@@ -29,22 +29,22 @@ export const FORM_PROVIDER: 'formsubmit' | 'web3forms' = 'formsubmit';
 
 export const WEB3FORMS_ACCESS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
 
+/** Each build card's `kicker` pre-selects its option here, so the wording must match. */
 export const SERVICE_OPTIONS = [
   'AI lead generation',
   'AI customer support',
   'Workflow automation',
-  'Business website',
+  'Business websites',
   'Not sure yet',
 ];
 
 /**
- * Hero copy. The headline is rendered on one unbroken line at 7.4vw — if you
- * change the wording, resize it too, or the overflow-hidden wrapper will clip
- * it. Rough guide for Poppins Black uppercase with tracking-tight:
- * vw ≈ 100 / (0.66 × letters + 0.30 × spaces), then take 5% off for safety.
+ * Hero copy. The headline is two lines on phones and tablets, and a single line
+ * from 1024px up. Lines never wrap on their own, so if you change the wording,
+ * check that it still fits and adjust the vw sizes in HeroSection.tsx.
  */
 export const HERO = {
-  headline: 'we build ai & websites',
+  headline: ['we build ai,', 'automation & websites'],
   subline:
     'Agents, automation, integrations and digital experiences — engineered to solve real problems and run reliably in production.',
 };
