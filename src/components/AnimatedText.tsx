@@ -34,17 +34,32 @@ export default function AnimatedText({ text, className, style }: AnimatedTextPro
     offset: ['start 0.8', 'end 0.2'],
   });
 
-  const chars = text.split('');
+  // Keep the separators so character offsets still match the original text.
+  const tokens = text.split(/(\s+)/);
+  let offset = 0;
 
   return (
     <p ref={ref} className={className} style={style}>
-      {chars.map((char, i) => {
-        const start = i / chars.length;
-        const end = (i + 1) / chars.length;
-        return char === ' ' ? (
-          <span key={i}> </span>
-        ) : (
-          <Char key={i} char={char} range={[start, end]} progress={scrollYProgress} />
+      {tokens.map((token, t) => {
+        const tokenStart = offset;
+        offset += token.length;
+        if (!token.trim()) return token;
+
+        // Letters are inline-blocks, so without nowrap a line can break mid-word.
+        return (
+          <span key={t} className="whitespace-nowrap">
+            {token.split('').map((char, i) => {
+              const index = tokenStart + i;
+              return (
+                <Char
+                  key={i}
+                  char={char}
+                  range={[index / text.length, (index + 1) / text.length]}
+                  progress={scrollYProgress}
+                />
+              );
+            })}
+          </span>
         );
       })}
     </p>
