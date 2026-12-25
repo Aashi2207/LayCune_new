@@ -51,13 +51,15 @@ export default function ContactSection() {
       </div>
 
       <div className="relative z-10 mt-24 flex flex-col items-center gap-6 border-t border-navy pt-8 sm:mt-32 md:flex-row md:justify-between">
-        <img
-          src="/logo-light.png"
-          alt="LayCune"
-          className="h-6 w-auto md:h-7"
-          width={1391}
-          height={313}
-        />
+        <a href="#top" className="shrink-0" aria-label="Back to top">
+          <img
+            src="/logo-light.png"
+            alt="LayCune"
+            className="h-6 w-auto md:h-7"
+            width={1391}
+            height={313}
+          />
+        </a>
 
         <nav aria-label="Footer">
           <ul className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
